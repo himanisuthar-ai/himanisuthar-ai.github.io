@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="de" data-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Himani Suthar · IT &amp; KI</title>
+<meta name="description" content="Himani Suthar – IT-Absolventin (BCA) in Teltow bei Berlin. Projekte mit KI, Python und JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Portfolio: teal base, each project keeps its own colour (indigo, orange, violet) */
+  :root {
+    --hero-a: #0b6e6a; --hero-b: #3f4bd1; --hero-c: #7c3aed;
+    --p1: #3f4bd1; --p1-soft: #e6e8ff;
+    --p2: #c2410c; --p2-soft: #fde8dc;
+    --p3: #7c3aed; --p3-soft: #efe5ff;
+    --bubble-me: #0b6e6a; --bubble-me-ink: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --hero-a: #43b9ae; --hero-b: #8f98ff; --hero-c: #b794ff;
+    --p1: #8f98ff; --p1-soft: #1f2350; --p2: #ff8a5c; --p2-soft: #3a2016; --p3: #b794ff; --p3-soft: #2a1d45;
+    --bubble-me: #43b9ae; --bubble-me-ink: #0d1518;
+  } }
+  :root[data-theme="dark"] {
+    --hero-a: #43b9ae; --hero-b: #8f98ff; --hero-c: #b794ff;
+    --p1: #8f98ff; --p1-soft: #1f2350; --p2: #ff8a5c; --p2-soft: #3a2016; --p3: #b794ff; --p3-soft: #2a1d45;
+    --bubble-me: #43b9ae; --bubble-me-ink: #0d1518;
+  }
+
+  /* Hero with live neural-network canvas */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line);
+    background: radial-gradient(1200px 400px at 90% -10%, color-mix(in srgb, var(--hero-c) 14%, transparent), transparent),
+                radial-gradient(900px 400px at 0% 110%, color-mix(in srgb, var(--hero-a) 16%, transparent), transparent), var(--bg); }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; pointer-events: none; }
+  .hero .wrap { position: relative; padding-block: 56px 48px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+  .hero-grid > div { min-width: 0; display: grid; gap: 16px; }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 3.4rem);
+    background: linear-gradient(90deg, var(--hero-a), var(--hero-b) 55%, var(--hero-c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rotator { font: 600 clamp(1.05rem, 2.4vw, 1.3rem) var(--font-display); min-height: 1.6em; }
+  .rotator .typed { color: var(--accent); border-right: 2px solid var(--accent); padding-right: 2px; }
+  .role { color: var(--muted); font-size: 1.05rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .facts .chip { background: var(--surface); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 var(--good); animation: pulse 2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .portrait-wrap { position: relative; width: 196px; height: 196px; }
+  .portrait-wrap::before { content: ""; position: absolute; inset: -6px; border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--hero-a), var(--hero-b), var(--hero-c), var(--hero-a)); animation: spin 8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .portrait { position: relative; width: 196px; height: 196px; border-radius: 50%; object-fit: cover; border: 5px solid var(--bg); }
+
+  section.block { padding-block: 40px; border-top: 1px solid var(--line); display: grid; gap: 20px; }
+  section.block:first-of-type { border-top: 0; }
+  .head { display: grid; gap: 6px; }
+  .two { display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+  .two > * { min-width: 0; }
+
+  /* AI tools row */
+  .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ai-grid > * { min-width: 0; }
+  .tool { display: grid; gap: 12px; align-content: start; }
+  .tool .badge { justify-self: start; font: 600 0.7rem var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+  .chat { display: grid; grid-template-rows: 1fr auto auto; gap: 10px; }
+  .log { height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+  .msg { max-width: 85%; padding: 9px 13px; border-radius: 14px; font-size: 0.93rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg.bot { background: var(--bg); border: 1px solid var(--line); border-bottom-left-radius: 4px; align-self: flex-start; }
+  .msg.me { background: var(--bubble-me); color: var(--bubble-me-ink); border-bottom-right-radius: 4px; align-self: flex-end; }
+  .msg.typing::after { content: "…"; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: 0.2; } }
+  .suggest { display: flex; flex-wrap: wrap; gap: 6px; }
+  .suggest button { font: 500 0.8rem var(--font-body); padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+  .suggest button:hover { border-color: var(--accent); color: var(--accent); }
+  .ask { display: flex; gap: 8px; }
+  .ask input { flex: 1; min-width: 0; }
+
+  #jobad { min-height: 150px; }
+  .matchres { display: grid; gap: 12px; }
+  .score { display: flex; gap: 16px; align-items: center; }
+  .ring { --p: 0; flex: none; width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
+    background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); transition: --p 0.6s; }
+  .ring span { width: 72px; height: 72px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font: 700 1.25rem var(--font-display); font-variant-numeric: tabular-nums; }
+
+  /* Projects: each card in its own colour */
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .project { --c: var(--accent); --cs: var(--accent-soft); display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 10px; padding: 0; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+  .project:hover { transform: translateY(-3px); box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 18%, transparent); }
+  .project.p1 { --c: var(--p1); --cs: var(--p1-soft); }
+  .project.p2 { --c: var(--p2); --cs: var(--p2-soft); }
+  .project.p3 { --c: var(--p3); --cs: var(--p3-soft); }
+  .project .cover { height: 92px; background: linear-gradient(135deg, var(--cs), var(--surface)); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--line); }
+  .project .cover b { font: 700 2.2rem var(--font-display); color: var(--c); opacity: 0.85; }
+  .project .cover svg { width: 44px; height: 44px; stroke: var(--c); fill: none; stroke-width: 1.8; }
+  .project > :not(.cover) { padding-inline: 20px; }
+  .project .label { color: var(--c); }
+  .project .why { font-size: 0.92rem; color: var(--muted); }
+  .project .links { display: flex; gap: 14px; font-weight: 600; font-size: 0.9rem; padding-bottom: 20px; }
+  .project .links a { color: var(--c); }
+
+  .skills { display: grid; gap: 14px; }
+  .skillrow { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: baseline; }
+  .timeline { display: grid; gap: 22px; }
+  .entry { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+  .entry .when { font: 600 0.85rem var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .entry .what { display: grid; gap: 4px; }
+  .entry .where { color: var(--muted); font-size: 0.92rem; }
+  .langs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .lang { display: grid; gap: 8px; }
+  .meter { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--hero-a), var(--hero-b)); }
+  .cefr { font: 600 0.8rem var(--font-mono); color: var(--muted); }
+  .contact { display: grid; gap: 10px; }
+  .contact div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+  .contact div > * { min-width: 0; overflow-wrap: anywhere; }
+  .keyrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .keyrow input { flex: 1; min-width: 180px; }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .portrait-wrap, .portrait { width: 128px; height: 128px; }
+    .portrait-wrap { order: -1; }
+    .two, .skillrow, .entry, .contact div { grid-template-columns: 1fr; gap: 4px; }
+    .projects, .langs, .ai-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#">Himani <span>Suthar</span></a>
+    <div class="toolbar">
+      <a class="btn ghost small" href="#ki"><span class="de">KI-Assistentin fragen</span><span class="en">Ask my AI assistant</span></a>
+      <div class="seg" role="group" aria-label="Sprache / Language">
+        <button type="button" data-setlang="de">DE</button>
+        <button type="button" data-setlang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="chip" style="justify-self:start;gap:8px"><i class="status-dot"></i><span class="de">Offen für Einstiegspositionen in der IT</span><span class="en">Open to entry-level IT roles</span></span>
+        <h1>Himani Suthar</h1>
+        <div class="rotator"><span class="de">Ich arbeite mit </span><span class="en">I work with </span><span class="typed" id="typed">KI-Werkzeugen</span></div>
+        <p class="role">
+          <span class="de">IT-Absolventin (BCA). Ich baue kleine KI-Werkzeuge, die Alltagsaufgaben im Büro und beim Deutschlernen leichter machen.</span>
+          <span class="en">IT graduate (BCA). I build small AI tools that make everyday office tasks and learning German easier.</span>
+        </p>
+        <div class="facts">
+          <span class="chip">📍 Teltow / Berlin</span>
+          <span class="chip">🇩🇪 <span class="de">Deutsch B1</span><span class="en">German B1</span></span>
+          <span class="chip">🇬🇧 <span class="de">Englisch fließend</span><span class="en">English fluent</span></span>
+          <span class="chip">🎓 BCA</span>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#match"><span class="de">Passt sie zu Ihrer Stelle?</span><span class="en">Does she fit your job?</span></a>
+          <a class="btn ghost" href="#projekte"><span class="de">Projekte</span><span class="en">Projects</span></a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/himanisuthar-it" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn ghost" href="https://github.com/himanisuthar-ai" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <div class="portrait-wrap"><img class="portrait" src="himani.jpg" alt="Foto von Himani Suthar" width="196" height="196"></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="block" id="ki">
+    <div class="head">
+      <span class="label"><span class="de">Live ausprobieren</span><span class="en">Try it live</span></span>
+      <h2><span class="de">KI auf dieser Seite</span><span class="en">AI on this page</span></h2>
+      <p class="note"><span class="de">Beide Werkzeuge habe ich selbst gebaut. Sie laufen sofort im Browser. Mit einem eigenen Claude-API-Schlüssel antworten sie noch ausführlicher.</span><span class="en">I built both tools myself. They run right away in your browser. With your own Claude API key they give even more detailed answers.</span></p>
+    </div>
+    <div class="ai-grid">
+      <div class="panel tool chat" id="chat">
+        <div style="display:grid;gap:8px">
+          <span class="badge"><span class="de">KI-Assistentin</span><span class="en">AI assistant</span></span>
+          <h3><span class="de">Fragen Sie mich etwas über Himani</span><span class="en">Ask me anything about Himani</span></h3>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="suggest" id="suggest"></div>
+        <form class="ask" id="askform">
+          <input id="q" type="text" autocomplete="off" placeholder="z. B. Welche Programmiersprachen kann sie?">
+          <button class="btn" type="submit"><span class="de">Fragen</span><span class="en">Ask</span></button>
+        </form>
+      </div>
+
+      <div class="panel tool" id="match">
+        <span class="badge"><span class="de">Für Arbeitgeber</span><span class="en">For employers</span></span>
+        <h3><span class="de">Passt Himani zu Ihrer Stelle?</span><span class="en">Does Himani fit your job?</span></h3>
+        <p class="note"><span class="de">Stellenanzeige einfügen. Mein Analyzer vergleicht sie mit Himanis Kenntnissen.</span><span class="en">Paste your job ad. My analyzer compares it with Himani's skills.</span></p>
+        <textarea id="jobad"></textarea>
+        <button class="btn" id="matchbtn" type="button" style="justify-self:start"><span class="de">Match berechnen</span><span class="en">Calculate match</span></button>
+        <div class="matchres" id="matchres" aria-live="polite"></div>
+      </div>
+    </div>
+    <details class="ai">
+      <summary><span class="de">Claude-API-Schlüssel für ausführlichere Antworten (optional)</span><span class="en">Claude API key for richer answers (optional)</span></summary>
+      <div style="display:grid;gap:8px;margin-top:12px">
+        <p class="note"><span class="de">Der Schlüssel bleibt nur in diesem Browser-Tab. Fragen werden dann an die Claude-API gesendet.</span><span class="en">The key stays in this browser tab only. Questions are then sent to the Claude API.</span></p>
+        <div class="keyrow"><input id="key" type="password" placeholder="sk-ant-…" autocomplete="off"><button class="btn ghost small" id="savekey" type="button"><span class="de">Speichern</span><span class="en">Save</span></button></div>
+        <span class="note" id="keystate"></span>
+      </div>
+    </details>
+  </section>
+
+  <section class="block" id="ueber-mich">
+    <div class="two">
+      <h2><span class="de">Über mich</span><span class="en">About me</span></h2>
+      <div style="display:grid;gap:12px">
+        <p class="de">Ich habe einen Bachelor of Computer Applications (HNGU, Indien) und ein Diploma in Computer Engineering. Im Studium habe ich mit Python, Java, SQL und Webtechnologien gearbeitet. Seit 2020 bilde ich mich selbstständig in generativer KI weiter und lerne Deutsch, aktuell auf Niveau B1.</p>
+        <p class="en">I hold a Bachelor of Computer Applications (HNGU, India) and a Diploma in Computer Engineering. During my studies I worked with Python, Java, SQL and web technologies. Since 2020 I have been teaching myself generative AI and learning German, currently at level B1.</p>
+        <p class="de">Ich suche eine Einstiegsstelle, zum Beispiel im IT-Support, in der Datenpflege oder als Junior in einem Team, das KI-Werkzeuge einführt. Ich lerne schnell, arbeite sorgfältig und erkläre Technik gern verständlich.</p>
+        <p class="en">I am looking for an entry-level position, for example in IT support, data administration, or as a junior in a team that introduces AI tools. I learn quickly, work carefully and enjoy explaining technology in plain words.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projekte">
+    <div class="head">
+      <h2><span class="de">Projekte</span><span class="en">Projects</span></h2>
+      <p class="note"><span class="de">Eigene Lernprojekte, 2026. Alle laufen direkt im Browser, mit optionalem KI-Modus über die Claude-API.</span><span class="en">Personal learning projects, 2026. All run in the browser, with an optional AI mode through the Claude API.</span></p>
+    </div>
+    <div class="projects">
+      <article class="panel project p1">
+        <div class="cover"><b>01</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M7 8h7M7 11h7M7 14h4"/><circle cx="17" cy="16" r="3.2"/><path d="M19.4 18.4 21 20"/></svg></div>
+        <span class="label">JavaScript · NLP · Claude API</span>
+        <h3><span class="de">Stellenanzeigen-Analyzer</span><span class="en">Job Ad Analyzer</span></h3>
+        <p class="why"><span class="de">Liest eine deutsche Stellenanzeige und zeigt geforderte Kenntnisse, Deutschniveau, Arbeitszeit und wie gut das eigene Profil passt.</span><span class="en">Reads a German job ad and shows required skills, German level, working hours and how well your own profile fits.</span></p>
+        <div class="links"><a href="https://himanisuthar-ai.github.io/stellenanzeigen-analyzer/">Demo →</a><a href="https://github.com/himanisuthar-ai/stellenanzeigen-analyzer">Code</a></div>
+      </article>
+      <article class="panel project p2">
+        <div class="cover"><b>02</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 12h4"/><path d="M18 8h2v12H8"/></svg></div>
+        <span class="label">JavaScript · Web Speech · Claude API</span>
+        <h3><span class="de">Deutsch-Lernhelfer</span><span class="en">German Learning Helper</span></h3>
+        <p class="why"><span class="de">Trainiert IT- und Büro-Wortschatz mit Artikel-Quiz, Karteikarten und Aussprache. Die KI korrigiert eigene Sätze auf B1-Niveau.</span><span class="en">Practises IT and office vocabulary with an article quiz, flashcards and pronunciation. The AI corrects your own sentences at B1 level.</span></p>
+        <div class="links"><a href="https://himanisuthar-ai.github.io/deutsch-lernhelfer/">Demo →</a><a href="https://github.com/himanisuthar-ai/deutsch-lernhelfer">Code</a></div>
+      </article>
+      <article class="panel project p3">
+        <div class="cover"><b>03</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 11h8M8 14h5"/><path d="M14 17l2 2 4-4"/></svg></div>
+        <span class="label">JavaScript · NLP · Claude API</span>
+        <h3><span class="de">Text-Zusammenfasser</span><span class="en">Text Summarizer</span></h3>
+        <p class="why"><span class="de">Fasst lange deutsche oder englische Texte zusammen und findet Schlüsselwörter und Fristen. Die KI erklärt Briefe in einfacher Sprache.</span><span class="en">Summarizes long German or English texts and finds keywords and deadlines. The AI explains letters in plain language.</span></p>
+        <div class="links"><a href="https://himanisuthar-ai.github.io/text-zusammenfasser/">Demo →</a><a href="https://github.com/himanisuthar-ai/text-zusammenfasser">Code</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="kenntnisse">
+    <h2><span class="de">IT-Kenntnisse</span><span class="en">IT skills</span></h2>
+    <div class="skills">
+      <div class="skillrow"><span class="label"><span class="de">Künstliche Intelligenz</span><span class="en">Artificial intelligence</span></span><div class="chips"><span class="chip">ChatGPT</span><span class="chip">Claude</span><span class="chip">Microsoft Copilot</span><span class="chip">Google Gemini</span><span class="chip">Prompt Engineering</span><span class="chip">Claude API</span></div></div>
+      <div class="skillrow"><span class="label"><span class="de">Programmierung &amp; Web</span><span class="en">Programming &amp; web</span></span><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C/C++</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Git</span></div></div>
+      <div class="skillrow"><span class="label"><span class="de">Daten</span><span class="en">Data</span></span><div class="chips"><span class="chip">SQL (MySQL)</span><span class="chip">Excel</span></div></div>
+      <div class="skillrow"><span class="label">Office</span><div class="chips"><span class="chip">Microsoft 365</span><span class="chip">Teams</span><span class="chip">Google Workspace</span></div></div>
+      <div class="skillrow"><span class="label"><span class="de">Systeme</span><span class="en">Systems</span></span><div class="chips"><span class="chip">Windows</span><span class="chip"><span class="de">Linux (Grundkenntnisse)</span><span class="en">Linux (basics)</span></span><span class="chip"><span class="de">Netzwerkgrundlagen</span><span class="en">Networking basics</span></span></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="ausbildung">
+    <h2><span class="de">Ausbildung</span><span class="en">Education</span></h2>
+    <div class="timeline">
+      <div class="entry">
+        <span class="when"><span class="de">seit 2020</span><span class="en">since 2020</span></span>
+        <div class="what">
+          <h3><span class="de">Selbstständige Weiterbildung: KI und Deutsch</span><span class="en">Self-study: AI and German</span></h3>
+          <span class="where"><span class="de">Generative KI für Recherche, Texte und Automatisierung · Prompt Engineering · Deutsch bis B1</span><span class="en">Generative AI for research, writing and automation · prompt engineering · German up to B1</span></span>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="when">2018 – 11/2020</span>
+        <div class="what">
+          <h3>Bachelor of Computer Applications (BCA)</h3>
+          <span class="where">Hemchandracharya North Gujarat University, Patan, <span class="de">Indien</span><span class="en">India</span> · CGPA 6.92 / 10</span>
+          <span class="where"><span class="de">Softwareentwicklung, Datenbanken, Webtechnologien</span><span class="en">Software development, databases, web technologies</span></span>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="when">2012 – 01/2018</span>
+        <div class="what">
+          <h3>Diploma in Computer Engineering</h3>
+          <span class="where">Ved Vyas Polytechnic, Himmatnagar, <span class="de">Indien</span><span class="en">India</span> · CGPA 7.24 / 10</span>
+          <span class="where"><span class="de">Programmierung, Computersysteme, Netzwerke</span><span class="en">Programming, computer systems, networks</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="sprachen">
+    <h2><span class="de">Sprachen</span><span class="en">Languages</span></h2>
+    <div class="langs">
+      <div class="lang"><h3><span class="de">Deutsch</span><span class="en">German</span></h3><div class="meter" aria-hidden="true"><i style="width:50%"></i></div><span class="cefr"><span class="de">B1 · in Weiterbildung</span><span class="en">B1 · still learning</span></span></div>
+      <div class="lang"><h3><span class="de">Englisch</span><span class="en">English</span></h3><div class="meter" aria-hidden="true"><i style="width:85%"></i></div><span class="cefr"><span class="de">fließend</span><span class="en">fluent</span></span></div>
+      <div class="lang"><h3>Hindi</h3><div class="meter" aria-hidden="true"><i style="width:100%"></i></div><span class="cefr"><span class="de">Muttersprache</span><span class="en">native</span></span></div>
+    </div>
+  </section>
+
+  <section class="block" id="kontakt">
+    <h2><span class="de">Kontakt</span><span class="en">Contact</span></h2>
+    <div class="contact">
+      <div><span class="label">E-Mail</span><span>himanisuthar.work@gmail.com</span></div>
+      <div><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/himanisuthar-it" target="_blank" rel="noopener">linkedin.com/in/himanisuthar-it</a></div>
+      <div><span class="label">GitHub</span><a href="https://github.com/himanisuthar-ai" target="_blank" rel="noopener">github.com/himanisuthar-ai</a></div>
+      <div><span class="label"><span class="de">Wohnort</span><span class="en">Location</span></span><span>Teltow, <span class="de">bei Berlin</span><span class="en">near Berlin</span></span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><span>© 2026 Himani Suthar</span><span><span class="de">Gebaut mit HTML, CSS, JavaScript und der Claude-API · GitHub Pages</span><span class="en">Built with HTML, CSS, JavaScript and the Claude API · GitHub Pages</span></span></div>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
